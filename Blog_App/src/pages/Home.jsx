@@ -52,7 +52,8 @@ function Home() {
   return (
     <section className="w-full py-12">
       <Container>
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div
+         className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mx-10 ">
           {posts.map((post) => (
             <PostCard key={post.$id} {...post} />
           ))}
