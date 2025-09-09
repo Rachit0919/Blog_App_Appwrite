@@ -20,12 +20,12 @@ function App() {
       }
     })
     .finally(() => setLoading(false))
-  }, [])
+  }, [dispatch])
   
   return !loading ? (
-    <div className='h-screen w-full flex flex-col bg-gradient-to-br from-indigo-50 to-purple-100 overflow-hidden'>
+    <div className='h-screen w-full flex flex-col bg-white overflow-hidden'>
       <Header />
-      <main className='flex-grow w-full overflow-y-auto'>
+      <main className='flex-grow w-full overflow-clip'>
         <Outlet />
       </main>
       <Footer />

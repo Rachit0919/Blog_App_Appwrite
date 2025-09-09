@@ -1,46 +1,128 @@
-import React, {useEffect, useState} from 'react'
+import React, { useEffect, useState } from "react";
 import appwriteService from "../appwrite/config";
-import {Container, PostCard} from '../components'
+import { Container, PostCard } from "../components";
+import BeforeLoginComponent from "../assets/beforeLoginComponent";
 
 function Home() {
-    const [posts, setPosts] = useState([])
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        appwriteService.getPosts().then((posts) => {
-            if (posts) {
-                setPosts(posts.documents)
-            }
-        })
-    }, [])
-  
-    if (posts.length === 0) {
-        return (
-            <div className="w-full py-8 mt-4 text-center">
-                <Container>
-                    <div className="flex flex-wrap">
-                        <div className="p-2 w-full">
-                            <h1 className="text-2xl font-bold text-indigo-800 hover:text-indigo-600">
-                                Login to read posts
-                            </h1>
-                        </div>
-                    </div>
-                </Container>
-            </div>
-        )
-    }
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        const response = await appwriteService.getPosts();
+        if (response) {
+          setPosts(response.documents);
+        }
+      } catch (error) {
+        console.error("Error fetching posts:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPosts();
+  }, []);
+
+  if (loading) {
     return (
-        <div className='w-full py-8'>
-            <Container>
-                <div className='flex flex-wrap -mx-2 justify-center'>
-                    {posts.map((post) => (
-                        <div key={post.$id} className='p-2 w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5'>
-                            <PostCard {...post} />
-                        </div>
-                    ))}
-                </div>
-            </Container>
+      <section className="w-full py-16">
+        <Container>
+          <p className="text-center text-lg font-medium text-indigo-600 animate-pulse">
+            Loading posts...
+          </p>
+        </Container>
+      </section>
+    );
+  }
+
+  if (posts.length === 0) {
+    return (
+      <section className="w-full max-w-7xl">
+        <Container>
+          <div className=" relative ">
+            <BeforeLoginComponent />
+            
+          </div>
+        </Container>
+      </section>
+    );
+  }
+
+  return (
+    <section className="w-full py-12">
+      <Container>
+        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {posts.map((post) => (
+            <PostCard key={post.$id} {...post} />
+          ))}
         </div>
-    )
+      </Container>
+    </section>
+  );
 }
 
-export default Home
+export default Home;
+
+
+// import React, { useEffect, useState } from "react";
+// import appwriteService from "../appwrite/config";
+// import { Container, PostCard } from "../components";
+// // import BeforeLoginComponent from "../assets/BeforeLoginComponent";
+// import BeforeLoginComponent from "../assets/beforeLoginComponent";
+
+// function Home() {
+//   const [posts, setPosts] = useState([]);
+//   const [loading, setLoading] = useState(true);
+
+//   useEffect(() => {
+//     const fetchPosts = async () => {
+//       try {
+//         const response = await appwriteService.getPosts();
+//         if (response) {
+//           setPosts(response.documents);
+//         }
+//       } catch (error) {
+//         console.error("Error fetching posts:", error);
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
+
+//     fetchPosts();
+//   }, []);
+
+//   if (loading) {
+//     return (
+//       <section className="w-full py-16">
+//         <Container>
+//           <p className="text-center text-lg font-medium text-indigo-600 animate-pulse">
+//             Loading posts...
+//           </p>
+//         </Container>
+//       </section>
+//     );
+//   }
+
+//   if (posts.length === 0) {
+//     return (
+//       <section className="w-full max-w-7xl">
+//         <BeforeLoginComponent />
+//       </section>
+//     );
+//   }
+
+//   return (
+//     <section className="w-full py-12">
+//       <Container>
+//         <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+//           {posts.map((post) => (
+//             <PostCard key={post.$id} {...post} />
+//           ))}
+//         </div>
+//       </Container>
+//     </section>
+//   );
+// }
+
+// export default Home;
