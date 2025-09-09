@@ -40,7 +40,7 @@ function Postcard({ $id, title, featuredImage }) {
           
         </div>
         <h2 className=" flex justify-center text-xl text-center font-bold
-        //  text-gradient-to-r from-[#4285F4] to-[#7B42F6]
+         text-gradient-to-r from-[#4285F4] to-[#7B42F6]
         text-white 
           py-6 bottom-0 bg-clip-text no-underline"
           style={{ textDecoration: "none" }}  >
