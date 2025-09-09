@@ -42,7 +42,6 @@ function Home() {
         <Container>
           <div className=" relative ">
             <BeforeLoginComponent />
-            
           </div>
         </Container>
       </section>
@@ -52,10 +51,20 @@ function Home() {
   return (
     <section className="w-full py-12">
       <Container>
-        <div
+        {/* <div
          className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 mx-10 ">
           {posts.map((post) => (
             <PostCard key={post.$id} {...post} />
+          ))}
+        </div> */}
+        <div className="flex flex-wrap -mx-2 justify-center">
+          {posts.map((post) => (
+            <div
+              key={post.$id}
+              className="p-2 w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5"
+            >
+              <PostCard {...post} />
+            </div>
           ))}
         </div>
       </Container>
@@ -64,7 +73,6 @@ function Home() {
 }
 
 export default Home;
-
 
 // import React, { useEffect, useState } from "react";
 // import appwriteService from "../appwrite/config";

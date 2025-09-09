@@ -1,14 +1,26 @@
 import React from "react";
 import appwriteService from "../appwrite/config";
-import { Link } from "react-router-dom";
+import {Link, useNavigate } from "react-router-dom";
 
 function Postcard({ $id, title, featuredImage }) {
   const imageUrl = appwriteService.getFileView(featuredImage);
-  console.log("Image URL:", imageUrl);
+  // console.log("Image URL:", imageUrl);
+  const navigate = useNavigate();
+
+  
+
+  const handleClick = () => {
+    navigate(`/post/${$id}`);
+  };
+
+  
 
   return (
-    <Link to={`/post/${$id}`}className="no-underline">
-      <div className="w-full flex flex-col justify-center bg-gray-100 rounded-xl p-4">
+    // <Link to={`/post/${$id}`}className="no-underline">
+      <div className="w-full flex flex-col justify-center bg-gray-100 rounded-xl p-4
+       bg-gradient-to-r from-[#4285F4] to-[#7B42F6] cursor-pointer"
+       onClick={handleClick}
+       >
         <div className="w-full flex justify-center mb-4">
           {/* <img
                         src={imageUrl}
@@ -27,11 +39,15 @@ function Postcard({ $id, title, featuredImage }) {
           />
           
         </div>
-        <h2 className=" flex justify-center text-xl text-center font-bold text-blackgradient-to-r from-[#4285F4] to-[#7B42F6] py-6 bottom-0 bg-clip-text text-transparent">
+        <h2 className=" flex justify-center text-xl text-center font-bold
+        //  text-gradient-to-r from-[#4285F4] to-[#7B42F6]
+        text-white 
+          py-6 bottom-0 bg-clip-text no-underline"
+          style={{ textDecoration: "none" }}  >
           {title}
         </h2>
       </div>
-    </Link>
+    //  </Link>
   );
 }
 
