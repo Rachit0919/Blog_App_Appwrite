@@ -17,11 +17,11 @@ function Postcard({ $id, title, featuredImage }) {
 
   return (
     // <Link to={`/post/${$id}`}className="no-underline">
-      <div className="w-full flex flex-col justify-center bg-gray-100 rounded-xl p-4
-       bg-gradient-to-r from-[#4285F4] to-[#7B42F6] cursor-pointer"
+      <div className="w-60 h-60 flex flex-col justify-center bg-gray-100 rounded-xl p-4
+       bg-gradient-to-r from-[#4285F4] to-[#7B42F6] cursor-pointer "
        onClick={handleClick}
        >
-        <div className="w-full flex justify-center mb-4">
+        <div className="w-full flex justify-center  ">
           {/* <img
                         src={imageUrl}
                         alt={title}
@@ -32,18 +32,18 @@ function Postcard({ $id, title, featuredImage }) {
           <img
             src={imageUrl}
             alt={title}
-            className="w-full h-48 object-cover rounded-xl"
+            className="w-40 h-33 object-cover rounded-xl top-0"
             onError={(e) => {
               e.target.src = "/images/fallback.png";
             }}
           />
           
         </div>
-        <h2 className=" flex justify-center text-xl text-center font-bold
+        <h2 className=" flex justify-center  text-center font-bold
          text-gradient-to-r from-[#4285F4] to-[#7B42F6]
         text-white 
           py-6 bottom-0 bg-clip-text no-underline"
-          style={{ textDecoration: "none" }}  >
+            >
           {title}
         </h2>
       </div>

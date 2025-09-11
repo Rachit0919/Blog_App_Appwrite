@@ -23,7 +23,7 @@ function App() {
   }, [dispatch])
   
   return !loading ? (
-    <div className='h-screen w-full flex flex-col bg-white overflow-hidden'>
+    <div className='min-h-screen  flex flex-wrap content-between bg-white '>
       <Header />
       <main className='flex-grow w-full overflow-clip'>
         <Outlet />
