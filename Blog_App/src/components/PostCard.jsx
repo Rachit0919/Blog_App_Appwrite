@@ -17,8 +17,7 @@ function Postcard({ $id, title, featuredImage }) {
 
   return (
     // <Link to={`/post/${$id}`}className="no-underline">
-      <div className="w-60 h-60 flex flex-col justify-center bg-gray-100 rounded-xl p-4
-       bg-gradient-to-r from-[#4285F4] to-[#7B42F6] cursor-pointer "
+      <div className="w-60 h-60 flex flex-col justify-center bg-gray-100 rounded-xl p-3 cursor-pointer "
        onClick={handleClick}
        >
         <div className="w-full flex justify-center  ">
@@ -39,11 +38,15 @@ function Postcard({ $id, title, featuredImage }) {
           />
           
         </div>
-        <h2 className=" flex justify-center  text-center font-bold
-         text-gradient-to-r from-[#4285F4] to-[#7B42F6]
-        text-white 
-          py-6 bottom-0 bg-clip-text no-underline"
-            >
+        <h2 className="flex justify-center text-center font-bold text-xl py-3"
+             style={{
+               background: 'linear-gradient(90deg, #4285F4, #7B42F6)',
+               WebkitBackgroundClip: 'text',
+               WebkitTextFillColor: 'transparent',
+               backgroundClip: 'text',
+               color: 'transparent',
+               fontSize: '20px'
+             }}>
           {title}
         </h2>
       </div>
