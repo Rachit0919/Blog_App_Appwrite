@@ -13,7 +13,7 @@ const BeforeLoginComponent = () => {
     active: !authStatus,
   };
   return (
-    <div className="relative w-full">
+    <div className="relative w-full z-20">
       <img
         src={smileyWoman}
         alt="Smiley Woman"

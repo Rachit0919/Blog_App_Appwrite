@@ -59,8 +59,14 @@ function AllPosts() {
           <p className="text-center text-indigo-600">Loading posts...</p>
         ) : posts.length === 0 ? (
           <p className="text-center text-white">No posts available.</p>
+        ) : posts.length === 1 ? (
+          <div className="flex justify-center">
+            <div className="p-2 w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5">
+              <PostCard {...posts[0]} />
+            </div>
+          </div>
         ) : (
-          <div className="flex flex-wrap -mx-2 justify-center">
+          <div className="flex flex-wrap justify-center -mx-2 items-start">
             {posts.map((post) => (
               <div
                 key={post.$id}
