@@ -57,11 +57,11 @@ function Home() {
             <PostCard key={post.$id} {...post} />
           ))}
         </div> */}
-        <div className="flex flex-wrap -mx-2 justify-center">
+        <div className="flex flex-wrap mx-2 justify-center">
           {posts.map((post) => (
             <div
               key={post.$id}
-              className="p-2 w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/5"
+              className="p-2 "
             >
               <PostCard {...post} />
             </div>
